@@ -1,0 +1,101 @@
+{
+  "name": "flow-04-set",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "74938fd4-f303-4661-b8ff-b0e2eb4cdca2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "072de44b-6180-4264-ab0b-eec81e530cf9",
+              "name": "topic",
+              "value": "lab4/korostelkina/set",
+              "type": "string"
+            },
+            {
+              "id": "0171eaf6-a9d2-43a0-b724-b1900d7f9795",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "15bf8b60-d7eb-42bd-9e73-e6357aaf8860",
+              "name": "payload",
+              "value": "Korostelkina Diana, СДП-УИР-241",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3d1e13d0-9068-4bac-b035-58587b7a2b9b",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const msg = $input.first().json;\nconsole.log(JSON.stringify(msg, null, 2));\nreturn [{ json: msg }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "6227bc4e-1353-414f-8f44-1d4b6e3b29bb",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c8bf0c5d-2564-4a32-93ec-23745b43726d",
+  "meta": {
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "HRTH2TnM0NeYw83I",
+  "tags": []
+}
