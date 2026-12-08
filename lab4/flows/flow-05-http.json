@@ -1,0 +1,86 @@
+{
+  "name": "flow-05-http",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "273d58ed-5df0-44f8-aeaf-f74a11b66c9e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://catfact.ninja/fact",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0f8b1bdc-19b4-4718-bc10-0054343f12ae",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconsole.log(r);\nreturn [{ json: { fact: r.fact, student: 'Korostelkina' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "d38e9281-79d1-43e9-98f6-0ad92a3c413b",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "45bcc699-c3ce-4d19-a31d-0df7c5e94261",
+  "meta": {
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "qsikW7HqHkb9ud6g",
+  "tags": []
+}
