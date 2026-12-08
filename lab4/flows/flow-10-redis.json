@@ -1,0 +1,98 @@
+{
+  "name": "flow-10-redis",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "01116a03-3808-46e1-b856-1bf3cc530121",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "korostelkina"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c77836ff-0005-4a60-8bf1-67bde027fc96",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "49ckqeQQX6evP1rz",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "value",
+        "key": "korostelkina",
+        "keyType": "string",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "57483b49-9dc2-487c-bd3e-fd889d3d1e06",
+      "name": "Redis1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "redis": {
+          "id": "49ckqeQQX6evP1rz",
+          "name": "Redis account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Redis1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b710b413-59eb-48ef-a85b-4b8cf47ebc7a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "6Ap5PcBvf9JJOame",
+  "tags": []
+}

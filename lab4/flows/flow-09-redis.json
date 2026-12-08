@@ -1,0 +1,99 @@
+{
+  "name": "flow-09-redis",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c22a9dfb-3972-43b0-a5af-c67d38f3721d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "korostelkina",
+        "value": "hello from Diana",
+        "keyType": "string"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "540093a8-466a-40ef-b681-a21913de28b4",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "49ckqeQQX6evP1rz",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "value",
+        "key": "korostelkina",
+        "keyType": "string",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1ff618f0-703b-447f-b324-d6ea8ef5a3e9",
+      "name": "Redis1",
+      "credentials": {
+        "redis": {
+          "id": "49ckqeQQX6evP1rz",
+          "name": "Redis account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Redis1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "73e9eb08-b8c1-45f1-9a4d-29d818849e91",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "5aWEXcEiSz340vlM",
+  "tags": []
+}
