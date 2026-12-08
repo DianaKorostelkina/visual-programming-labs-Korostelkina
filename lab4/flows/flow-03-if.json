@@ -1,0 +1,139 @@
+{
+  "name": "flow-03-if",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "953e78ba-20d2-46c4-bd81-fbb200564a43",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const surname = 'Korostelkina';\nconst group = 'СДП-УИР-241';\nconst letters = [];\nlet oCount = 0;\nfor (let i = 0; i < surname.length; i++) {\n  letters.push(surname[i]);\n  if (surname[i] === 'o') oCount++;\n}\nconst info = { name: 'Diana', group: group, letters: letters };\nlet payload;\nif (oCount >= 2) {\n  payload = surname + '-OK';\n} else {\n  payload = surname + '-FAIL';\n}\nreturn [{ json: { payload: payload, info: info } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        0
+      ],
+      "id": "10a5093b-6c8d-4fcd-a6c7-6e576a4b0eda",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8e94c47d-ac06-48f7-8025-9d96be38eae6",
+              "leftValue": "={{ $json.payload }}",
+              "rightValue": "OK",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        336,
+        0
+      ],
+      "id": "09dfae30-a28a-4f00-8958-babfa98ee9f3",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -96
+      ],
+      "id": "49d1711b-a2e9-42aa-8ab5-6e32fd932009",
+      "name": "OK"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        96
+      ],
+      "id": "2bd0e1a7-f82f-4dfa-9d8c-2bb070c6ba74",
+      "name": "Fail"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "02944ab0-4efb-47f7-a923-a86eb068f3b3",
+  "meta": {
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "Qb0azPRuCPiJNTqB",
+  "tags": []
+}
