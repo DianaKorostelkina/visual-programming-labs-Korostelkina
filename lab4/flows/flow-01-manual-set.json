@@ -1,0 +1,95 @@
+{
+  "name": "flow-01-manual-set",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "881e3a77-4870-4d67-9902-6383272e446e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8329adb7-f5bd-429b-917f-9fbe50d68433",
+              "name": "payload",
+              "value": "Korostelkina Diana, SDP-YIR-241",
+              "type": "string"
+            },
+            {
+              "id": "5938e024-a7aa-4e2c-a894-fd12bf7c1e83",
+              "name": "topic",
+              "value": "lab4/korostelkina/basic",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "fd356bd3-3962-4651-b145-5bfc57246c38",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconsole.log('Получено:', data);\nreturn [{ json: data }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "c5931b3c-b87c-4662-8e58-a940b89e8dda",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "83aef565-eb70-4313-ae1a-b02383576698",
+  "meta": {
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "FepFZScr2OffGnFf",
+  "tags": []
+}
