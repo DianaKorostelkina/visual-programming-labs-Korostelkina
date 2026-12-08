@@ -1,0 +1,77 @@
+{
+  "name": "flow-02-code",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "83f171cc-e145-49cc-bdbf-1e6d59c3a93f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const surname = 'Korostelkina';\nconst group = 'СДП-УИР-241';\nconst letters = [];\nlet oCount = 0;\nfor (let i = 0; i < surname.length; i++) {\n  letters.push(surname[i]);\n  if (surname[i] === 'o') oCount++;\n}\nconst info = { name: 'Diana', group: group, letters: letters };\nlet payload;\nif (oCount >= 2) {\n  payload = surname + '-OK';\n} else {\n  payload = surname + '-FAIL';\n}\nreturn [{ json: { payload: payload, info: info } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5bf37c97-3cba-4a67-ba39-9addb0e4c691",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "044f268c-06e2-476c-bf92-647910c5a971",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2215a16a-e889-4e9e-b0b2-9d99f5d17f78",
+  "meta": {
+    "instanceId": "886e13a401c282832e018b5e9792043750d88bf6541513f8c7ac2f49de3eb637"
+  },
+  "nodeGroups": [],
+  "id": "NCZ47xtFKYp8Yz9U",
+  "tags": []
+}
